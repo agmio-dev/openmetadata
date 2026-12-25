@@ -448,6 +448,20 @@ Tick every item before the box connects to a production data source.
 - [OpenMetadata — Security best practices](https://docs.open-metadata.org/v2.1.x/deployment/security/best-practices)
 - [OpenMetadata — Enable JWT tokens](https://docs.open-metadata.org/v2.1.x/deployment/security/enable-jwt-tokens.md)
 - [OpenMetadata — Rotate the JWT signing keys](https://docs.open-metadata.org/v2.1.x/deployment/security/keys-rotation.md)
+
+sudo rm -f /etc/apt/keyrings/docker.asc /etc/apt/keyrings/docker.gpg
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# check the key is Docker's before trusting it
+gpg --show-keys /etc/apt/keyrings/docker.asc
+# expected fingerprint: 9DC8 5822 9FC7 DD38 854A  E2D8 8D81 803C 0EBF CD88
+
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu noble stable" \
+  | sudo tee /etc/apt/sources.list.d/docker.list
+
+sudo apt-get update
 - [OpenMetadata — Release notes](https://docs.open-metadata.org/latest/releases/all-releases)
 - [AWS — Nested virtualization on EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nested-virtualization.html)
 - [AWS — Install WSL on an EC2 Windows instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/install-wsl-on-ec2-windows-instance.html)

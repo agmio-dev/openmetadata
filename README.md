@@ -30,7 +30,7 @@ The official sizing for one production server is 4 vCPU, 16 GiB RAM and 100 GiB 
 
 ## Part A — Manual installation
 
-The install takes about 45–60 minutes. Most of that is waiting on the WSL download and the container image pulls. Run each step in order; every step ends with a check.
+The install takes about 45–60 minutes. Most of that is waiting on the WSL download and the container image pulls. Run each step in order; every step ends with a check.a
 
 ### Step 1 — Create the security group
 
